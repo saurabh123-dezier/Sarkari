@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Goverment JOB's, EXAM's RESULT's And ADMIT CARD's Update's">
+	<title>Goverment Update | JOB's, RESULT & ADMIT CARD</title>
+	<style>
+		:root{
+            --navy:#12345b;
+            --blue:#1769aa;
+            --red:#c62828;
+            --ink:#172538;
+            --muted:#66758a;
+            --line:#dce4ec;
+            --bg:#f3f6fa
+        }
+        *{
+            box-sizing:border-box
+        }
+            html{
+                scroll-behavior:smooth
+            }
+            body{
+                margin:0;
+                background:var(--bg);
+                color:var(--ink);
+                font:15px/1.55 Arial,"Noto Sans Devanagari",sans-serif
+            }
+                a{
+                    color:inherit;text-decoration:none
+                }
+                .top{
+                    background:#0b2440;
+                    color:#dce8f5;
+                    font-size:12px;
+                    padding:7px max(calc((100% - 1140px)/2),16px);
+                    display:flex;
+                    justify-content:space-between
+                }
+                .masthead{
+                    background:#fff;
+                    border-bottom:1px solid var(--line)
+                }
+                    .mast-inner{
+                        max-width:1140px;
+                        margin:auto;
+                        padding:17px 18px;
+                        display:flex;
+                        align-items:center;
+                        gap:14px
+                    }
+                    .logo{
+                        width:58px;
+                        height:58px;
+                        border-radius:14px;
+                        background:linear-gradient(145deg,#dc3838,#9e1717);
+                        color:white;
+                        display:grid;
+                        place-items:center;
+                        font-size:25px;
+                        font-weight:900
+                    }
+                    .brand h1{margin:0;
+                        color:var(--navy);
+                        font-size:clamp(22px,3vw,30px);
+                        line-height:1.2
+                    }
+                    .brand p{
+                        margin:4px 0 0;
+                        color:var(--muted);
+                        font-size:13px
+                    }
+                    .mast-inner>a{
+                        margin-left:auto;
+                        background:#edf5fd;
+                        color:var(--blue);
+                        font-weight:bold;
+                        padding:10px 14px;
+                        border-radius:7px
+                    }
+                    .nav{
+                        background:var(--navy);
+                        color:white
+                    }
+                    .nav-inner{
+                        max-width:1140px;
+                        margin:auto;
+                        padding:0 18px;
+                        display:flex;
+                        align-items:center;
+                        min-height:48px
+                    }
+                    .nav-links{
+                        display:flex
+                    }
+                    .nav a{padding:13px 15px;
+                        font-size:13px;
+                        font-weight:bold
+                    }
+                    .nav a:hover,.nav a.active{
+                        background:#214c79
+                    }
+                    .menu{
+                        display:none;
+                        margin-left:auto;
+                        border:0;
+                        border-radius:6px;
+                        padding:8px 11px;
+                        background:white;
+                        color:var(--navy);
+                        font-weight:bold
+                    }
+                    .container{
+                        max-width:1140px;
+                        margin:20px auto;
+                        padding:0 18px
+                    }
+                    .ticker{
+                        padding:10px 14px;
+                        border:1px solid #f1d880;
+                        border-radius:8px;
+                        background:#fff8df;
+                        font-size:13px;
+                        color:#684a00
+                    }
+                    .ticker b{
+                        color:#a76c00;
+                        margin-right:8px
+                    }
+                    .hero{
+                        margin:17px 0 22px;
+                        padding:25px;
+                        border-radius:11px;
+                        background:linear-gradient(115deg,#11345b,#1a5b91);
+                        color:white;
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        gap:20px
+                    }
+                    .hero h2{
+                        margin:0 0 6px;
+                        font-size:clamp(22px,3vw,29px)
+                    }
+                    .hero p{
+                        margin:0;
+                        color:#d9e8f7
+                    }
+                    .search{
+                        display:flex;
+                        width:min(420px,100%);
+                        background:white;
+                        border-radius:8px;
+                        padding:5px
+                    }
+                    .search input{flex:1;
+                        min-width:0;
+                        padding:10px;
+                        border:0;
+                        outline:0
+                    }
+                    .search button{
+                        border:0;
+                        border-radius:6px;
+                        padding:0 17px;
+                        background:var(--red);
+                        color:white;
+                        font-weight:bold;
+                        cursor:pointer
+                    }
+                    .heading{
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        margin:0 0 12px
+                    }
+                    .heading h2{
+                        margin:0;
+                        color:var(--navy);
+                        font-size:19px
+                    }
+                    .heading small{
+                        color:var(--muted)
+                    }
+                    .quick{
+                        display:grid;
+                        grid-template-columns:repeat(4,1fr);
+                        gap:12px;
+                        margin-bottom:24px
+                    }
+                    .quick a{
+                        padding:14px;
+                        background:white;
+                        border:1px solid var(--line);
+                        border-radius:9px;
+                        text-align:center;
+                        font-weight:bold;
+                        box-shadow:0 5px 18px #122e4b0d;
+                        transition:.2s
+                    }
+                    .quick a:hover{
+                        transform:translateY(-3px);
+                        border-color:#9bbbd8;
+                        color:var(--blue)
+                    }
+                    .quick span{
+                        display:block;
+                        font-size:22px
+                    }
+                    .grid{
+                        display:grid;
+                        grid-template-columns:repeat(3,minmax(0,1fr));
+                        gap:15px
+                    }
+                        .panel{
+                            background:white;
+                            border:1px solid var(--line);
+                            border-radius:9px;
+                            overflow:hidden;
+                            box-shadow:0 5px 18px #122e4b0d
+                        }
+                        .panel h3{
+                            margin:0;
+                            padding:11px;
+                            color:white;
+                            text-align:center;
+                            background:var(--blue);
+                            font-size:17px
+                        }
+                        .panel:nth-child(2) h3{
+                            background:#18834d
+                        }
+                        .panel:nth-child(3) h3{
+                            background:#c73535
+                        }
+                        .panel ul{list-style:none;
+                            padding:0;
+                            margin:0
+                        }
+                        .panel li{
+                            position:relative;
+                            padding:11px 12px 11px 27px;
+                            border-bottom:1px solid #edf0f4;
+                            font-size:13px
+                        }
+                        .panel li:last-child{
+                            border:0;
+                        }
+                        .panel li:before{
+                            content:"";
+                            position:absolute;
+                            left:13px;
+                            top:17px;
+                            width:6px;
+                            height:6px;
+                            border-radius:50%;
+                            background:#df3737;
+                        }
+                        .panel li:hover a{
+                            color:var(--blue);
+                            text-decoration:underline;
+                        }
+                        .date{
+                            display:block;
+                            margin-top:3px;
+                            color:#8794a3;
+                            font-size:11px;
+                        }
+                        .tag{
+                            margin-left:4px;
+                            color:#a66a00;
+                            background:#fff1d2;
+                            border-radius:4px;
+                            padding:1px 5px;
+                            font-size:10px;
+                        }
+                        .empty{
+                            display:none;
+                            padding:16px;
+                            margin-top:12px;
+                            background:white;
+                            border-radius:8px;
+                            text-align:center;
+                            color:var(--muted);
+                        }
+                        .info{
+                            margin-top:22px;
+                            padding:19px;
+                            background:white;
+                            border:1px solid var(--line);
+                            border-radius:9px;
+                        }
+                        .info h2{
+                            margin:0 0 8px;
+                            color:var(--navy);
+                            font-size:20px;
+                        }
+                        .info p,.info li{
+                            color:#536174;
+                            font-size:14px;
+                        }
+                        .footer{
+                            margin-top:26px;
+                            background:#0b2440;
+                            color:#d4dfeb;
+                        }
+                        .footer-inner{
+                            max-width:1140px;
+                            margin:auto;
+                            padding:23px 18px;
+                            display:flex;
+                            justify-content:space-between;
+                            gap:15px;
+                            flex-wrap:wrap;
+                            font-size:13px;
+                        }
+                        .footer strong,.footer a{
+                            color:white;
+                        }
+                        .back{
+                            display:none;
+                            position:fixed;
+                            right:17px;
+                            bottom:17px;
+                            width:42px;
+                            height:42px;
+                            border:0;
+                            border-radius:50%;
+                            background:var(--red);
+                            color:white;
+                            font-size:20px;
+                            cursor:pointer;
+                        }
+                        .back.show{
+                            display:block;
+                        }
+                        .toast{
+                            position:fixed;
+                            left:50%;
+                            bottom:20px;
+                            transform:translate(-50%,15px);
+                            padding:10px 15px;
+                            border-radius:7px;
+                            background:#172538;
+                            color:white;
+                            opacity:0;
+                            transition:.2s;
+                            pointer-events:none;
+                        }
+                        .toast.show{
+                            opacity:1;
+                            transform:translate(-50%,0);
+                        }
+                        @media(max-width:820px){
+                            .grid{
+                                grid-template-columns:repeat(2,minmax(0,1fr));
+                            }
+                            .panel:last-child{
+                                grid-column:span 2;
+                            }
+                            .nav-inner{
+                                flex-wrap:wrap;
+                            }
+                            .menu{
+                                display:block;
+                                margin:7px 0 7px auto;
+                            }
+                            }
+                            .nav-links{
+                                display:none;
+                                flex-basis:100%;
+                                flex-direction:column;
+                                padding-bottom:8px;
+                            }
+                            .nav-links.open{
+                                display:flex;
+                            }
+                            .nav a{
+                                padding:10px 12px;
+                            }
+                            .hero{
+                                align-items:flex-start;
+                                flex-direction:column;
+                            }
+                            .search{
+                                max-width:none;
+                            }
+                        @media(max-width:560px){
+                            .top{
+                                font-size:11px;
+                            }
+                            .mast-inner{
+                                padding:13px;
+                            }
+                            .logo{
+                                width:49px;
+                                height:49px;
+                                font-size:22px;
+                            }
+                            .brand p{
+                                font-size:11px;
+                            }
+                            .mast-inner>a{
+                                display:none;
+                            }
+                            .container{
+                                padding:0 12px;
+                                margin:14px auto;
+                            }
+                            .hero{
+                                padding:20px 16px;
+                            }
+                            .quick{
+                                grid-template-columns:repeat(2,1fr);
+                                gap:9px;
+                            }
+                            .quick a{
+                                padding:11px 6px;
+                                font-size:13px;
+                            }
+                            .grid{
+                                grid-template-columns:1fr;
+                                gap:12px;
+                            }
+                            .panel:last-child{
+                                grid-column:auto;
+                            }
+                            .info{
+                                padding:15px;
+                            }
+                        }
+	</style>
+</head>
+<body>
+	<div class="top">
+        <span>JOB's & Education NEW UPDATE's</span>
+        <span id="today"></span>
+    </div>
+	<header class="masthead">
+        <div class="mast-inner">
+            <div class="logo" aria-hidden="true">SU</div>
+            <div class="brand">
+                <h1>Goverment Updates</h1>
+                <p>JOB's • EXAM's • RESULT's — Reliable Information, One Place</p>
+            </div>
+            <a href="#updates">Latest Updates ↓</a>
+        </div>
+    </header>   
+	<nav class="nav" aria-label="मुख्य नेविगेशन">
+        <div class="nav-inner">
+            <button class="menu" id="menu" aria-expanded="false">☰ मेन्यू</button>
+            <div class="nav-links" id="navLinks">
+                <a class="active" href="#home">होम</a>
+                <a href="#jobs">नौकरी</a>
+                <a href="#results">रिजल्ट</a>
+                <a href="#admit">एडमिट कार्ड</a>
+                <a href="#admissions">प्रवेश</a>
+            </div>
+        </div>
+    </nav>
+	<main class="container" id="home">
+		<div class="ticker">
+            <b>📢 सूचना</b>किसी आवेदन या परीक्षा से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी ज़रूर जांचें।
+        </div>
+		<section class="hero">
+            <div>
+                <h2>अपना अगला अवसर खोजें</h2>
+                <p>नौकरी, परीक्षा परिणाम और एडमिट कार्ड के अपडेट।</p>
+            </div>
+            <form class="search" id="searchForm">
+                <input id="searchInput" type="search" placeholder="जैसे: रेलवे, रिजल्ट, पुलिस..." aria-label="अपडेट खोजें">
+                <button type="submit">खोजें</button>
+            </form>
+        </section>
+		<section>
+            <div class="heading">
+                <h2>त्वरित लिंक</h2>
+                <small>लोकप्रिय सेक्शन</small>
+            </div>
+            <div class="quick">
+                <a href="#jobs">
+                    <span>💼</span>नवीनतम नौकरी</a>
+                    <a href="#results">
+                        <span>📊
+                        </span>
+                        परीक्षा परिणाम
+                    </a>
+                    <a href="#admit">
+                        <span>🎫
+                        </span>
+                        एडमिट कार्ड
+                    </a>
+                    <a href="#admissions">
+                        <span>🎓</span>
+                        प्रवेश और परीक्षा
+                    </a>
+                </div>
+            </section>
+		<div class="heading" id="updates">
+            <h2>नवीनतम अपडेट</h2>
+            <small>अपडेट खोजने के लिए ऊपर सर्च करें</small>
+        </div>
+		<div class="grid" id="updateGrid">
+			<section class="panel" id="jobs">
+                <h3>नवीनतम सरकारी नौकरी</h3>
+                <ul>
+                    <li data-terms="रेलवे भर्ती ग्रुप डी नौकरी">
+                        <a href="#info">
+                            रेलवे भर्ती — ग्रुप डी पदों की जानकारी 
+                            <span class="tag">नई</span>
+                            <span class="date">
+                                आवेदन विवरण आधिकारिक सूचना में देखें
+                            </span>
+                        </a>
+                    </li>
+                    <li data-terms="एसएससी कर्मचारी चयन आयोग नौकरी">
+                        <a href="#info">
+                            कर्मचारी चयन आयोग — आगामी परीक्षाएं
+                            <span class="date">
+                                पात्रता और तिथियां अधिसूचना में देखें
+                            </span>
+                        </a>
+                    </li>
+                    <li data-terms="बैंक भर्ती क्लर्क नौकरी">
+                        <a href="#info">
+                            बैंकिंग भर्ती — क्लर्क पद
+                            <span class="date">
+                                आधिकारिक अधिसूचना की प्रतीक्षा
+                            </span>
+                        </a>
+                    </li>
+                    <li data-terms="पुलिस कांस्टेबल भर्ती नौकरी">
+                        <a href="#info">
+                            पुलिस कांस्टेबल भर्ती अपडेट
+                            <span class="date">
+                                राज्यवार जानकारी देखें
+                            </span>
+                        </a>
+                    </li>
+                    <li data-terms="सरकारी नौकरी आवेदन भर्ती">
+                        <a href="#info">
+                            अन्य सरकारी भर्तियां — पूरी सूची
+                            <span class="date">
+                                नवीनतम सूचनाओं के लिए वापस देखें
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+			<section class="panel" id="results">
+                <h3>
+                    रिजल्ट और उत्तर कुंजी
+                </h3>
+                <ul>
+                    <li data-terms="बोर्ड परीक्षा रिजल्ट परिणाम">
+                        <a href="#info">
+                            बोर्ड परीक्षा परिणाम — रिजल्ट अपडेट
+            <span class="tag">
+                अपडेट
+            </span>
+            <span class="date">
+                परिणाम आधिकारिक पोर्टल पर देखें
+            </span>
+        </a>
+    </li>
+    <li data-terms="एसएससी परीक्षा रिजल्ट परिणाम">
+        <a href="#info">
+            एसएससी परीक्षा — परिणाम सूचना
+            <span class="date">
+                रोल नंबर से परिणाम जांचें
+            </span>
+        </a>
+    </li>
+    <li data-terms="रेलवे परीक्षा उत्तर कुंजी">
+        <a href="#info">
+            रेलवे परीक्षा — उत्तर कुंजी
+            <span class="date">
+                उत्तर कुंजी और आपत्ति विवरण देखें
+            </span>
+        </a>
+    </li>
+    <li data-terms="बैंक परीक्षा रिजल्ट परिणाम">
+        <a href="#info">
+            बैंकिंग परीक्षा परिणाम
+            <span class="date">
+                आधिकारिक वेबसाइट पर उपलब्धता जांचें
+            </span>
+        </a>
+    </li>
+    <li data-terms="प्रवेश परीक्षा मेरिट सूची रिजल्ट">
+        <a href="#info">
+            प्रवेश परीक्षा — मेरिट सूची
+            <span class="date">
+                नवीनतम परिणाम की जानकारी
+            </span>
+        </a>
+    </li>
+</ul>
+</section>
+			<section class="panel" id="admit">
+                <h3>एडमिट कार्ड और प्रवेश</h3>
+                <ul>
+                    <li data-terms="प्रवेश पत्र एडमिट कार्ड परीक्षा">
+                        <a href="#info">आगामी परीक्षाओं के प्रवेश पत्र 
+                            <span class="tag">जल्द</span>
+                            <span class="date">डाउनलोड लिंक जारी होने पर अपडेट होगा</span>
+                        </a>
+                    </li>
+                    <li data-terms="रेलवे एडमिट कार्ड प्रवेश पत्र">
+                        <a href="#info">रेलवे परीक्षा — एडमिट कार्ड
+                            <span class="date">परीक्षा तिथि और केंद्र की जानकारी</span>
+                        </a>
+                    </li>
+                    <li data-terms="एसएससी एडमिट कार्ड प्रवेश पत्र">
+                        <a href="#info">एसएससी परीक्षा — प्रवेश पत्र
+                            <span class="date">क्षेत्रीय वेबसाइट पर उपलब्धता जांचें</span>
+                        </a>
+                    </li>
+                    <li data-terms="प्रवेश कॉलेज एडमिशन आवेदन">
+                        <a href="#admissions">कॉलेज प्रवेश और आवेदन तिथियां
+                            <span class="date">पात्रता व अंतिम तिथि देखें</span>
+                        </a>
+                    </li>
+                    <li data-terms="स्कॉलरशिप छात्रवृत्ति आवेदन">
+                        <a href="#admissions">छात्रवृत्ति और शिक्षा योजनाएं
+                            <span class="date">आवेदन से पहले नियम पढ़ें</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+		</div>
+		<div class="empty" id="empty">इस खोज से मेल खाता अपडेट नहीं मिला। दूसरे शब्द से खोजें।</div>
+		<section class="info" id="admissions">
+            <h2>परीक्षा, प्रवेश और शिक्षा अपडेट</h2>
+            <p>यहां भर्ती, परीक्षा, परिणाम, एडमिट कार्ड और प्रवेश से जुड़ी सूचनाएं श्रेणीवार देखें। आवेदन से पहले संबंधित विभाग की आधिकारिक अधिसूचना पढ़ें और तारीख, पात्रता तथा शुल्क की पुष्टि करें।</p>
+            <ul>
+                <li>ऑनलाइन आवेदन के लिए केवल आधिकारिक पोर्टल का उपयोग करें।</li>
+                <li>प्रवेश पत्र और परिणाम जांचने के लिए आवेदन नंबर सुरक्षित रखें।</li>
+                <li>अंतिम जानकारी संबंधित विभाग की वेबसाइट पर मान्य होगी।</li>
+            </ul>
+        </section>
+		<section class="info" id="info">
+            <h2>सरकारी अपडेट के बारे में</h2>
+            <p>यह एक स्वतंत्र सूचना-पोर्टल का नमूना है, किसी सरकारी विभाग से संबद्ध नहीं। दिए गए अपडेट और लिंक उदाहरण हैं। वास्तविक आवेदन या भुगतान से पहले आधिकारिक वेबसाइट स्वयं सत्यापित करें।</p>
+        </section>
+	</main>
+	<footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>सरकारी अपडेट</strong>
+                <br>
+                नौकरी और शिक्षा की जानकारी, सरल तरीके से।
+            </div>
+            <div>
+                <a href="#home">होम</a>
+                　·　
+                <a href="#jobs">नौकरी</a>
+                　·　
+                <a href="#results">रिजल्ट</a>
+            </div>
+            <div>
+                ©
+                 <span id="year">
+
+                 </span> 
+                 सरकारी अपडेट · स्वतंत्र सूचना पोर्टल
+                </div>
+            </div>
+        </footer>
+	<button class="back" id="back" aria-label="ऊपर जाएं">↑</button>
+    <div class="toast" id="toast" role="status">यह उदाहरण अपडेट है। आधिकारिक सूचना देखें।</div>
+	<script>
+		const now=new Date();
+		document.getElementById('today').textContent=now.toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+		document.getElementById('year').textContent=now.getFullYear();
+		const search=document.getElementById('searchInput'), entries=[...document.querySelectorAll('.panel li')], panels=[...document.querySelectorAll('.panel')], empty=document.getElementById('empty');
+		function filter(){const q=search.value.trim().toLocaleLowerCase('hi');let count=0;entries.forEach(item=>{const show=!q||(item.textContent+' '+item.dataset.terms).toLocaleLowerCase('hi').includes(q);item.hidden=!show;if(show)count++;});panels.forEach(panel=>panel.hidden=!panel.querySelector('li:not([hidden])'));empty.style.display=count?'none':'block';}
+		search.addEventListener('input',filter);
+		document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();filter();document.getElementById('updates').scrollIntoView({behavior:'smooth'});});
+		const menu=document.getElementById('menu'),nav=document.getElementById('navLinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+		const back=document.getElementById('back');window.addEventListener('scroll',()=>back.classList.toggle('show',window.scrollY>350));back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+		const toast=document.getElementById('toast');let timer;document.querySelectorAll('.panel a[href="#info"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2400);}));
+	</script>
+</body>
+</html>
