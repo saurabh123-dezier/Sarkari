@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Generator</title>
+  <style>
+    * {
+    box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, "Noto Sans Devanagari", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(36, 99, 235, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(8, 126, 139, 0.14) 0%, transparent 38%),
+        linear-gradient(180deg, #edf3fa 0%, #e1eaf4 100%);
+      color: #172033;
+      perspective: 1300px;
+     }
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 26px auto;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      padding: 0 16px;
+    }
+    .panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid #d5e0ec;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow:
+        0 7px 0 #c9d6e5,
+        0 20px 38px rgba(25, 40, 70, 0.14),
+        inset 0 1px 0 #ffffff;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: #12345b;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    input, textarea {
+       width: 100%;
+       margin-top: 6px;
+       border: 1px solid #c5d2e2;
+       border-radius: 9px;
+       padding: 10px;
+       font: inherit;
+       box-shadow: inset 0 2px 4px rgba(23, 32, 51, 0.06);
+      }
+    select {
+       width: 100%;
+       margin-top: 6px; 
+       border: 1px solid #c5d2e2; 
+       border-radius: 9px; 
+       padding: 10px; 
+       font: inherit; 
+       background: #fff;
+       box-shadow: inset 0 2px 4px rgba(23, 32, 51, 0.06);
+      }
+    textarea {
+       height: 120px; 
+       resize: vertical; 
+      }
+    .actions {
+       display: flex; 
+       gap: 10px; 
+       margin-top: 18px; 
+      }
+    button {
+       flex: 1; 
+       border: 0; 
+       border-radius: 10px; 
+       padding: 11px; 
+       font-weight: 700; 
+       cursor: pointer;
+       transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+    .preview-btn {
+       background: linear-gradient(180deg, #f3f7ff, #dde9ff); 
+       color: #1c449e;
+       border: 1px solid #bfd3fa;
+       box-shadow: 0 4px 0 #b7cbf2, 0 8px 14px rgba(33, 73, 168, 0.14);
+      }
+    .preview-btn:hover { transform: translateY(-2px); }
+    .preview-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b7cbf2; }
+    .download-btn {
+       background: linear-gradient(180deg, #3274f6, #1f59d6); 
+       color: #fff;
+       box-shadow: 0 4px 0 #153e9c, 0 10px 18px rgba(36, 99, 235, 0.28);
+      }
+    .download-btn:hover { transform: translateY(-2px); }
+    .download-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #153e9c; }
+    .timetable-row {
+       display: grid; 
+       grid-template-columns: 1fr 1.4fr auto; 
+       gap: 6px; 
+       align-items: center; 
+       margin-top: 8px; 
+      }
+    .timetable-row input {
+       margin-top: 0;
+        min-width: 0;
+      }
+    .timetable-row span {
+       overflow-wrap: anywhere; 
+      }
+    .timetable-entry-controls {
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 8px; 
+    }
+    .timetable-entry-controls label {
+       margin-top: 12px; 
+      }
+    .remove-row {
+       flex: 0 0 auto; 
+       padding: 9px 12px; 
+       background: #feeceb; 
+       color: #b42318; 
+      }
+    .add-row {
+       width: 100%; 
+       margin-top: 8px; 
+       background: #eef4ff; 
+       color: #2149a8; 
+      }
+    .schedule-table {
+       width: 100%; 
+       border-collapse: collapse; 
+       margin-top: 10px; 
+      }
+    .schedule-table th, .schedule-table td {
+       border: 1px solid #ccd4e1; 
+       padding: 10px; 
+       text-align: left; 
+      }
+    .schedule-table th {
+       background: #eef4ff; 
+       color: #1d3d78; 
+      }
+    .paper-wrap {
+       min-height: 700px; 
+       display: grid; 
+       place-items: start center; 
+       overflow: auto; 
+      }
+    .paper {
+       width: 210mm; 
+       min-height: 297mm; 
+       background: #fff; 
+       padding: 18mm;
+       border-radius: 6px;
+       box-shadow:
+         0 1px 0 #d5e0ec,
+         0 14px 34px rgba(17, 42, 74, 0.20),
+         0 28px 60px rgba(17, 42, 74, 0.12);
+       transition: transform 0.25s ease, box-shadow 0.25s ease;
+       }
+    .paper:hover {
+       transform: translateY(-3px);
+       box-shadow:
+         0 1px 0 #d5e0ec,
+         0 18px 42px rgba(17, 42, 74, 0.24),
+         0 34px 70px rgba(17, 42, 74, 0.14);
+       }
+    .paper h2 {
+       margin: 0 0 8mm; 
+       text-align: center; 
+       color: #1d3d78; 
+      }
+    .meta {
+       text-align: right; 
+       color: #667085; 
+       margin-bottom: 8mm; 
+      }
+    .content {
+       white-space: pre-wrap; 
+       line-height: 1.7; 
+      }
+    @media (max-width: 850px) {
+      .app {
+        grid-template-columns: 1fr; 
+      }
+      .paper-wrap {
+        overflow-x: auto; 
+      } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <h1>PDF जानकारी भरें</h1>
+      <label for="documentType">दस्तावेज़ का प्रकार</label>
+      <select id="documentType">
+        <option value="details">सामान्य जानकारी</option>
+        <option value="timetable">टाइम टेबल</option>
+      </select>
+      <div id="generalFields">
+        <label for="title">शीर्षक</label>
+        <input id="title" value="महत्वपूर्ण जानकारी">
+        <label for="name">नाम</label>
+        <input id="name" placeholder="अपना नाम लिखें" required>
+        <label for="date">दिनांक</label>
+        <input id="date" type="date" required>
+        <label for="details">विवरण</label>
+        <textarea id="details" placeholder="यहाँ PDF की जानकारी लिखें..." required></textarea>
+      </div>
+      <div id="timetableEditor" hidden>
+        <div class="timetable-entry-controls">
+          <label for="timetableDate">तारीख
+            <input id="timetableDate" type="date" required>
+          </label>
+          <label for="timetableTime">समय
+            <input id="timetableTime" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" pattern="(?:0?[1-9]|1[0-2]):[0-5][0-9]" required>
+          </label>
+          <label for="timetablePeriod">AM/PM
+            <select id="timetablePeriod">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="add-row" id="addRow">+ तारीख और समय जोड़ें</button>
+        <div id="timetableRows"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="preview-btn" id="preview">Preview</button>
+        <button class="download-btn" id="download">PDF डाउनलोड करें</button>
+      </div>
+    </section>
+
+    <section class="panel paper-wrap">
+      <article class="paper" id="paper">
+        <h2 id="pTitle">महत्वपूर्ण जानकारी</h2>
+        <div class="meta" id="pMeta"></div>
+        <div class="content" id="pDetails">यहाँ PDF की जानकारी दिखाई देगी।</div>
+        <table class="schedule-table" id="pTimetable" hidden>
+          <thead><tr><th>तारीख</th><th>समय</th></tr></thead>
+          <tbody id="pTimetableBody"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+  <script>
+    const title = document.getElementById('title');
+    const name = document.getElementById('name');
+    const date = document.getElementById('date');
+    const details = document.getElementById('details');
+    const documentType = document.getElementById('documentType');
+    const timetableRows = document.getElementById('timetableRows');
+    const timetableDate = document.getElementById('timetableDate');
+    const timetableTime = document.getElementById('timetableTime');
+    const timetablePeriod = document.getElementById('timetablePeriod');
+
+    function addTimetableRow(dateValue, timeValue) {
+      const row = document.createElement('div');
+      row.className = 'timetable-row';
+      const dateText = document.createElement('span');
+      dateText.textContent = formatDate(dateValue);
+      const timeText = document.createElement('span');
+      timeText.textContent = timeValue;
+      const removeButton = document.createElement('button');
+      removeButton.type = 'button';
+      removeButton.className = 'remove-row';
+      removeButton.textContent = 'हटाएँ';
+      removeButton.setAttribute('aria-label', 'यह समय हटाएँ');
+      removeButton.addEventListener('click', () => {
+        row.remove();
+        updatePreview();
+      });
+      row.append(dateText, timeText, removeButton);
+      timetableRows.appendChild(row);
+    }
+
+    date.value = new Date().toISOString().slice(0, 10);
+    timetableDate.value = date.value;
+
+    function formatDate(value) {
+      if (!value) return '';
+      const d = new Date(value + 'T00:00:00');
+      return d.toLocaleDateString('hi-IN');
+    }
+
+    function updatePreview() {
+      document.getElementById('pTitle').textContent = title.value || 'शीर्षक नहीं दिया गया';
+      const meta = [];
+      if (name.value.trim()) meta.push('नाम: ' + name.value.trim());
+      if (date.value) meta.push('दिनांक: ' + formatDate(date.value));
+      document.getElementById('pMeta').textContent = meta.join('  |  ');
+      const isTimetable = documentType.value === 'timetable';
+      document.getElementById('generalFields').hidden = isTimetable;
+      document.getElementById('timetableEditor').hidden = !isTimetable;
+      document.getElementById('pDetails').hidden = isTimetable;
+      document.getElementById('pTimetable').hidden = !isTimetable;
+      document.getElementById('pDetails').textContent = details.value.trim() || 'यहाँ PDF की जानकारी दिखाई देगी।';
+      const body = document.getElementById('pTimetableBody');
+      body.replaceChildren();
+      if (isTimetable) {
+        Array.from(timetableRows.children).forEach(row => {
+          const tr = document.createElement('tr');
+          Array.from(row.querySelectorAll('span')).forEach(span => {
+            const cell = document.createElement('td');
+            cell.textContent = span.textContent;
+            tr.appendChild(cell);
+          });
+          body.appendChild(tr);
+        });
+      }
+    }
+
+    [title, name, date, details].forEach(el => el.addEventListener('input', updatePreview));
+    documentType.addEventListener('change', updatePreview);
+    document.getElementById('addRow').addEventListener('click', () => {
+      if (!timetableDate.value || !/^(?:0?[1-9]|1[0-2]):[0-5][0-9]$/.test(timetableTime.value.trim())) {
+        alert('कृपया तारीख और समय चुनें।');
+        return;
+      }
+      addTimetableRow(timetableDate.value, timetableTime.value.trim() + ' ' + timetablePeriod.value);
+      timetableTime.value = '';
+      updatePreview();
+    });
+    document.getElementById('preview').addEventListener('click', event => {
+      event.preventDefault();
+      updatePreview();
+      document.getElementById('paper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('download').addEventListener('click', () => {
+      updatePreview();
+      if (!window.html2pdf) {
+        alert('PDF लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।');
+        return;
+      }
+      const safeTitle = (title.value || 'document').replace(/[^a-zA-Z0-9अ-ह\s_-]/g, '').trim() || 'document';
+      html2pdf().set({
+        margin: 0,
+        filename: safeTitle + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(document.getElementById('paper')).save();
+    });
+
+    updatePreview();
+  </script>
+  <script src="3d-effects.js"></script>
+  <script src="screen-reader.js"></script>
+</body>
+</html>
